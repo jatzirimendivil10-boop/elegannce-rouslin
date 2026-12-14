@@ -1,0 +1,156 @@
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elegant Roslyn | Panel Empresarial</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <!-- Encabezado principal -->
+    <header>
+        <h1>Elegant Roslyn</h1>
+        <p>Panel de control empresarial</p>
+    </header>
+
+    <main>
+
+        <h2>Resumen general del negocio</h2>
+        <p>Monitoreo de ventas, inventario y empleados.</p>
+
+        <!-- Indicadores empresariales -->
+        <div class="indicadores">
+
+            <div class="tarjeta">
+                <h3>Ventas semanales</h3>
+                <h2>$24,500</h2>
+                <p>Crecimiento del 12%</p>
+            </div>
+
+            <div class="tarjeta">
+                <h3>Inventario</h3>
+                <h2>185</h2>
+                <p>Productos disponibles</p>
+            </div>
+
+            <div class="tarjeta">
+                <h3>Rendimiento</h3>
+                <h2>92%</h2>
+                <p>Rendimiento promedio</p>
+            </div>
+
+        </div>
+
+        <!-- Botones de navegación -->
+        <nav>
+            <button data-vista="ventas">Ventas</button>
+            <button data-vista="inventario">Inventario</button>
+            <button data-vista="empleados">Empleados</button>
+        </nav>
+
+        <!-- Sección de ventas -->
+        <section id="ventas" class="vista">
+            <h2>Ventas de la semana</h2>
+            <p>Selecciona una barra para consultar sus detalles.</p>
+
+            <div class="grafico">
+                <button class="barra" style="--altura:57%" data-dia="Lunes" data-venta="3200">Lun</button>
+                <button class="barra" style="--altura:50%" data-dia="Martes" data-venta="2800">Mar</button>
+                <button class="barra" style="--altura:80%" data-dia="Miércoles" data-venta="4500">Mié</button>
+                <button class="barra" style="--altura:63%" data-dia="Jueves" data-venta="3500">Jue</button>
+                <button class="barra" style="--altura:88%" data-dia="Viernes" data-venta="4900">Vie</button>
+                <button class="barra" style="--altura:100%" data-dia="Sábado" data-venta="5600">Sáb</button>
+            </div>
+
+            <p id="detalleVenta" aria-live="polite">Consulta los detalles de las ventas.</p>
+        </section>
+
+        <!-- Sección de inventario -->
+        <section id="inventario" class="vista" hidden>
+            <h2>Control de inventario</h2>
+
+            <input type="text" id="buscar" placeholder="Buscar producto..." aria-label="Buscar producto">
+
+            <p>Presiona Escape para limpiar la búsqueda.</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Producto</th>
+                        <th>Existencias</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+
+                <tbody id="productos">
+                    <tr>
+                        <td>Blusas</td>
+                        <td>50</td>
+                        <td>Disponible</td>
+                    </tr>
+                    <tr>
+                        <td>Pantalones</td>
+                        <td>45</td>
+                        <td>Disponible</td>
+                    </tr>
+                    <tr>
+                        <td>Calzado</td>
+                        <td>35</td>
+                        <td>Disponible</td>
+                    </tr>
+                    <tr>
+                        <td>Bolsas</td>
+                        <td>47</td>
+                        <td>Disponible</td>
+                    </tr>
+                    <tr>
+                        <td>Accesorios</td>
+                        <td>8</td>
+                        <td class="alerta">Inventario bajo</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p id="resultadoBusqueda" aria-live="polite"></p>
+        </section>
+
+        <!-- Sección de empleados -->
+        <section id="empleados" class="vista" hidden>
+            <h2>Rendimiento de empleados</h2>
+
+            <p>Ana - 95%</p>
+            <progress value="95" max="100"></progress>
+
+            <p>María - 92%</p>
+            <progress value="92" max="100"></progress>
+
+            <p>Carlos - 89%</p>
+            <progress value="89" max="100"></progress>
+        </section>
+
+        <!-- Reporte empresarial -->
+        <button id="botonReporte">Mostrar reporte empresarial</button>
+
+        <div id="reporte" hidden>
+            <h3>Reporte general</h3>
+            <p>Las ventas presentan un crecimiento del 12%.</p>
+            <p>Se recomienda reabastecer el inventario de accesorios.</p>
+            <p>El rendimiento promedio de los empleados es del 92%.</p>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>Elegant Roslyn | Panel empresarial 2026</p>
+        <p>Proyecto académico con datos simulados.</p>
+    </footer>
+
+    <!-- Archivos de JavaScript y jQuery -->
+    <script src="jquery.min.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
